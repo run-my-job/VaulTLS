@@ -1,11 +1,11 @@
 name: Push Latest Tag
 
 on:
-  workflow_dispatch: # manual trigger
+  workflow_dispatch: null # manual trigger
 
 jobs:
   push-latest:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       packages: write
     steps:
@@ -23,7 +23,8 @@ jobs:
         run: docker pull ghcr.io/${{ env.REPO_LOWER }}:v0.5.0
 
       - name: Tag as latest
-        run: docker tag ghcr.io/${{ env.REPO_LOWER }}:v0.5.0 ghcr.io/${{ env.REPO_LOWER }}:latest
+        run: docker tag ghcr.io/${{ env.REPO_LOWER }}:v0.5.0 ghcr.io/${{ 
+          env.REPO_LOWER }}:latest
 
       - name: Push latest tag
         run: docker push ghcr.io/${{ env.REPO_LOWER }}:latest
